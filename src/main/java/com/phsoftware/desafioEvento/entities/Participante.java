@@ -20,10 +20,10 @@ public class Participante {
     public Participante(){
     }
 
-    public Participante(Integer id, String email, String nome) {
+    public Participante(Integer id, String nome, String email) {
         this.id = id;
-        this.email = email;
         this.nome = nome;
+        this.email = email;
     }
 
     public Integer getId() {

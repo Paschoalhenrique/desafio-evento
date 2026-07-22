@@ -61,12 +61,12 @@ public class Atividade {
         this.nome = nome;
     }
 
-    public String getDescricacao() {
+    public String getDescricao() {
         return descricao;
     }
 
-    public void setDescricacao(String descricacao) {
-        this.descricao = descricacao;
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
     }
 
     public Double getPreco() {

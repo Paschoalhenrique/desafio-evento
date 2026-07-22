@@ -12,7 +12,7 @@ public class Categoria {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private String descricao;
+    private String nome;
 
 
     @OneToMany(mappedBy = "categoria")
@@ -20,9 +20,9 @@ public class Categoria {
     public Categoria(){
     }
 
-    public Categoria(Integer id, String descricao) {
+    public Categoria(Integer id, String nome) {
         this.id = id;
-        this.descricao = descricao;
+        this.nome = nome;
     }
 
     public Integer getId() {
@@ -33,19 +33,19 @@ public class Categoria {
         this.id = id;
     }
 
-    public String getDescricao() {
-        return descricao;
+    public String getNome() {
+        return nome;
     }
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
+    public void setNome(String nome) {
+        this.nome = nome;
     }
 
     @Override
     public String toString() {
         return "Categoria{" +
                 "id=" + id +
-                ", descricao='" + descricao + '\'' +
+                ", nome='" + nome + '\'' +
                 '}';
     }
 

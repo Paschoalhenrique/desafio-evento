@@ -1,12 +1,14 @@
 package com.phsoftware.desafioEvento.entities;
 
 import jakarta.persistence.*;
+import org.springframework.stereotype.Component;
 
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
 @Entity
+@Component
 public class Participante {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

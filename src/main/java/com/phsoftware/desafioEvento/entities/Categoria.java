@@ -1,12 +1,14 @@
 package com.phsoftware.desafioEvento.entities;
 
 import jakarta.persistence.*;
+import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 @Entity
+@Component
 public class Categoria {
 
     @Id

@@ -1,32 +1,32 @@
--- Categorias
-INSERT INTO categoria (id, nome) VALUES (1, 'Curso');
-INSERT INTO categoria (id, nome) VALUES (2, 'Oficina');
+-- Categorias (pode inserir ID manualmente porque Categoria usa IDENTITY, mas vamos deixar o Hibernate gerar)
+INSERT INTO CATEGORIA (NOME) VALUES ('Curso');
+INSERT INTO CATEGORIA (NOME) VALUES ('Oficina');
 
 -- Participantes
-INSERT INTO participante (id, nome, email) VALUES (1, 'José Silva', 'jose@gmail.com');
-INSERT INTO participante (id, nome, email) VALUES (2, 'Tiago Faria', 'tiago@gmail.com');
-INSERT INTO participante (id, nome, email) VALUES (3, 'Maria do Rosário', 'maria@gmail.com');
-INSERT INTO participante (id, nome, email) VALUES (4, 'Teresa Silva', 'teresa@gmail.com');
+INSERT INTO PARTICIPANTE (NOME, EMAIL) VALUES ('José Silva', 'jose@gmail.com');
+INSERT INTO PARTICIPANTE (NOME, EMAIL) VALUES ('Tiago Faria', 'tiago@gmail.com');
+INSERT INTO PARTICIPANTE (NOME, EMAIL) VALUES ('Maria do Rosário', 'maria@gmail.com');
+INSERT INTO PARTICIPANTE (NOME, EMAIL) VALUES ('Teresa Silva', 'teresa@gmail.com');
 
 -- Atividades
-INSERT INTO atividade (id, nome, descricao, preco, categoria_id)
-VALUES (1, 'Curso de HTML', 'Aprenda HTML de forma prática', 80.00, 1);
+INSERT INTO ATIVIDADE (NOME, DESCRICAO, PRECO, CATEGORIA_ID)
+VALUES ('Curso de HTML', 'Aprenda HTML de forma prática', 80.00, 1);
 
-INSERT INTO atividade (id, nome, descricao, preco, categoria_id)
-VALUES (2, 'Oficina de Github', 'Controle versões de seus projetos', 50.00, 2);
+INSERT INTO ATIVIDADE (NOME, DESCRICAO, PRECO, CATEGORIA_ID)
+VALUES ('Oficina de Github', 'Controle versões de seus projetos', 50.00, 2);
 
 -- Blocos
-INSERT INTO bloco (id, inicio, fim, atividade_id)
-VALUES (1, TIMESTAMP '2017-09-25 08:00:00', TIMESTAMP '2017-09-25 11:00:00', 1);
+INSERT INTO BLOCO (INICIO, FIM, ATIVIDADE_ID)
+VALUES (TIMESTAMP '2017-09-25 08:00:00', TIMESTAMP '2017-09-25 11:00:00', 1);
 
-INSERT INTO bloco (id, inicio, fim, atividade_id)
-VALUES (2, TIMESTAMP '2017-09-25 14:00:00', TIMESTAMP '2017-09-25 18:00:00', 1);
+INSERT INTO BLOCO (INICIO, FIM, ATIVIDADE_ID)
+VALUES (TIMESTAMP '2017-09-25 14:00:00', TIMESTAMP '2017-09-25 18:00:00', 1);
 
-INSERT INTO bloco (id, inicio, fim, atividade_id)
-VALUES (3, TIMESTAMP '2017-09-26 08:00:00', TIMESTAMP '2017-09-26 11:00:00', 2);
+INSERT INTO BLOCO (INICIO, FIM, ATIVIDADE_ID)
+VALUES (TIMESTAMP '2017-09-26 08:00:00', TIMESTAMP '2017-09-26 11:00:00', 2);
 
--- Relacionamento Participantes ↔ Atividades (tabela intermediária)
-INSERT INTO atividade_participante (atividade_id, participante_id) VALUES (1, 1);
-INSERT INTO atividade_participante (atividade_id, participante_id) VALUES (1, 2);
-INSERT INTO atividade_participante (atividade_id, participante_id) VALUES (2, 3);
-INSERT INTO atividade_participante (atividade_id, participante_id) VALUES (2, 4);
+-- Relacionamento Participantes ↔ Atividades
+INSERT INTO ATIVIDADE_PARTICIPANTE (ATIVIDADE_ID, PARTICIPANTE_ID) VALUES (1, 1);
+INSERT INTO ATIVIDADE_PARTICIPANTE (ATIVIDADE_ID, PARTICIPANTE_ID) VALUES (1, 2);
+INSERT INTO ATIVIDADE_PARTICIPANTE (ATIVIDADE_ID, PARTICIPANTE_ID) VALUES (2, 3);
+INSERT INTO ATIVIDADE_PARTICIPANTE (ATIVIDADE_ID, PARTICIPANTE_ID) VALUES (2, 4);
